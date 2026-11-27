@@ -1,6 +1,6 @@
 # TrueDeal Friday — black-friday-deal-finder-01
 
-A Black Friday deal finder: 44 verified deals across 6 categories and 6 stores, each with sale price, usual price, evidence bullets and a named source. Deals are ranked by a transparent DEAL SCORE (discount depth, price history, source quality).
+A Black Friday deal finder: 43 verified deals across 6 categories and 6 stores, each with sale price, usual price, evidence bullets and a named source. Deals are ranked by a transparent DEAL SCORE (discount depth, price history, source quality).
 
 - `main.ts` — the entry program (Node 22, standard library only); run with `MAKEFUN_OUTPUT_DIR=out node main.ts`.
 - `app/` — the static site (open `app/index.html`): board, detail, filters and phone views.

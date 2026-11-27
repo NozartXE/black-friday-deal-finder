@@ -3,9 +3,18 @@
 // verified via browser.search / browser.open; 6 keep search URLs (no exact page
 // surfaced after repeated searches + opened pages): dyson-v9, pixel-11,
 // jbl-charge-5, pokemon-multipack, hoka-kawana-3, kate-spade-lucy. Prices unchanged.
+// B3 FIX (pipeline run 4, 28 Nov 2026, ~01:52 WIB): JBL Charge 5 now has an exact
+// Target product page (Teal, A-82290116); HP OmniBook 5 now links the 256GB Starlit
+// Blue variant (SKU 6690110) whose page shows comp $799.99, matching the dossier;
+// Pokémon 24pk SWAPPED for the 10pk (24pk's 40% promo ended — now $46.49, above its
+// old $39.99 usual price); Bluey Car Wash DROPPED (promo ended — now $29.99, the
+// list price, so no deal). 38/43 exact product pages; 5 keep search URLs
+// (dyson-v9, pixel-11, pokemon-multipack, hoka-kawana-3, kate-spade-lucy).
 // Every price below was re-checked live on Fri 27 Nov 2026 (~07:15 UTC) against a named
 // deals source that names the store; see work/deals-verified.md for the source of each
 // price, the three resolved price conflicts, and the deals that were left out.
+// Re-checked 28 Nov 2026 (~01:52 WIB / 27 Nov 18:52 UTC): jbl-charge-5, hp-omnibook-5,
+// pokemon-multipack (swap), bluey-car-wash (drop) — see CHECKED_B3 below.
 // DEAL SCORE is computed in main.js from the prices + the evidence bonus below:
 //   score = clamp(30..98, round(%off + bonus + min(15, savings / 25)))
 //   bonus 45 = record low or doorbuster headline; 35 = lowest seen / strong multi-source;
@@ -13,6 +22,7 @@
 // Verdict: TRUE LOW >= 85, STRONG 60-84, ROUTINE < 60.
 
 export const CHECKED_AT = "2026-11-27T07:15:00Z";
+export const CHECKED_B3 = "2026-11-27T18:52:00Z";
 
 export const deals = [
   {
@@ -106,11 +116,11 @@ export const deals = [
   {
     id: "hp-omnibook-5", title: "HP OmniBook 5 14\" 2K OLED Touchscreen Laptop", store: "Best Buy",
     category: "Tech", price: 449.99, was: 799.99, bonus: 45,
-    url: "https://www.bestbuy.com/product/hp-omnibook-5-14-2k-oled-touchscreen-laptop-intel-core-5-series-3-2026-8gb-memory-512gb-ssd-smoke-silver/J3KSW748KK",
-    checked: CHECKED_AT, source: "Best Buy corporate release via BusinessWire, 17 Nov 2026",
+    url: "https://www.bestbuy.com/product/hp-omnibook-5-14-2k-oled-touchscreen-laptop-intel-core-5-series-3-2026-8gb-memory-256gb-ssd-starlit-blue/J3KSW748W6",
+    checked: CHECKED_B3, source: "Best Buy corporate release via BusinessWire, 17 Nov 2026; Best Buy 256GB Starlit Blue page (SKU 6690110), read 28 Nov 2026",
     evidence: [
       "Best Buy's announcement: save $350, sale price $449.99 — the headline laptop doorbuster.",
-      "USA Today (20 Nov) lists the same $449.99 price as live in the Best Buy sale.",
+      "The linked 256GB Starlit Blue listing (SKU 6690110) shows the same $449.99 with a $799.99 comparable value — the $799.99 'was' matches this page exactly.",
     ],
     cross: null,
   },
@@ -304,10 +314,10 @@ export const deals = [
   {
     id: "jbl-charge-5", title: "JBL Charge 5 Portable Bluetooth Speaker", store: "Target",
     category: "Audio", price: 124.99, was: 179.99, bonus: 35,
-    url: "https://www.target.com/s?searchTerm=JBL+Charge+5+Portable+Bluetooth+Speaker",
-    checked: CHECKED_AT, source: "Benable Target Black Friday list, prices read on Target pages 22 Nov 2026",
+    url: "https://www.target.com/p/jbl-charge-5-portable-bluetooth-waterproof-speaker-teal/-/A-82290116?media_type=image",
+    checked: CHECKED_B3, source: "Benable Target Black Friday list, prices read on Target pages 22 Nov 2026; Target product page (Teal), read 28 Nov 2026",
     evidence: [
-      "Benable read $124.99 (was $179.99, 31% off) off Target's product page.",
+      "Target's product page (Teal, A-82290116) shows $124.99 in stock; Benable read the same $124.99 (was $179.99, 31% off) off the page on 22 Nov.",
       "The same list's Instagram carousel repeats the $124.99 price.",
     ],
     cross: null,
@@ -379,24 +389,13 @@ export const deals = [
     cross: null,
   },
   {
-    id: "pokemon-multipack", title: "Pokémon Battle Multipack 24-pack Action Figures", store: "Target",
-    category: "Toys", price: 23.99, was: 39.99, bonus: 25,
-    url: "https://www.target.com/s?searchTerm=Pokemon+Battle+Multipack+24-pack",
-    checked: CHECKED_AT, source: "Drivepedia, Target's Black Friday Deals Ranked, 8 Nov 2026",
+    id: "pokemon-multipack", title: "Pokémon TGT Battle Figure Multipack - 10pk", store: "Target",
+    category: "Toys", price: 34.99, was: 63.99, bonus: 25,
+    url: "https://www.target.com/s?searchTerm=Pokemon+TGT+Battle+Figure+Multipack+10pk",
+    checked: CHECKED_B3, source: "Target category pages (JSON-LD), read 28 Nov 2026",
     evidence: [
-      "Drivepedia lists the 24-pack at $23.99, down from $39.99, in Target's 40% toy promotion.",
-      "Target's press release confirms the toy promotion covers Pokémon in the 22–29 Nov sale.",
-    ],
-    cross: null,
-  },
-  {
-    id: "bluey-car-wash", title: "Bluey Car Wash Playset", store: "Target",
-    category: "Toys", price: 17.99, was: 29.99, bonus: 25,
-    url: "https://www.target.com/p/bluey-8217-s-car-wash-playset-exclusive/-/A-94988113",
-    checked: CHECKED_AT, source: "Drivepedia, Target's Black Friday Deals Ranked, 8 Nov 2026",
-    evidence: [
-      "Drivepedia lists the playset at $17.99, down from $29.99, in Target's 40% toy promotion.",
-      "Target's press release confirms the toy promotion covers Bluey in the 22–29 Nov sale.",
+      "Target's category pages (read 28 Nov) list the 10-pack at $34.99, was $63.99 — a new lower price, 45% off, 4.6 stars from 27 ratings.",
+      "Honest caveat: the same 10-pack was $20.99 during Target's early-November 40% toy promo and $34.99 on the shelf before that, so $34.99 is a good current price, not the promo low — scored as strong, not a record low. It replaces the 24-pack, whose promo price ended (now $46.49).",
     ],
     cross: null,
   },

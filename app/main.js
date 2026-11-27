@@ -93,7 +93,7 @@ function rowHTML(d, rank) {
     <span class="glyph">${GLYPHS[d.category] || ""}</span>
     <div class="r-main">
       <a class="r-title" href="#/deal/${d.id}">${d.title}</a>
-      <div class="r-sub"><span class="store">${d.store}</span> · <span>${d.category}</span> · 27 Nov 07:15 UTC</div>
+      <div class="r-sub"><span class="store">${d.store}</span> · <span>${d.category}</span> · ${checkedShort(d.checked)}</div>
     </div>
     <div class="r-price"><span class="sale">${money(d.price)}</span>
       <span class="was">${money(d.was)}</span>
@@ -159,7 +159,7 @@ function renderBoard() {
     25 = verified multi-source · 15 = single-source or caveated. TRUE LOW ≥ 85 · STRONG DEAL 60–84 ·
     ROUTINE SALE &lt; 60. Ties break by dollars saved, then % off. Every score links to its evidence page; nothing here is a guess —
     each price was read from the store or a deals source naming the store, and the source is named on every deal.</p>
-    <p><a href="#/compare">Compare the same product across stores →</a> · All 44 deals checked ${checkedShort(CHECKED_AT)}.</p>
+    <p><a href="#/compare">Compare the same product across stores →</a> · All ${deals.length} deals checked ${checkedShort(CHECKED_AT)}.</p>
   </section>`;
 
   $("#q").addEventListener("input", (e) => { state.q = e.target.value; renderBoardKeepFocus(); });

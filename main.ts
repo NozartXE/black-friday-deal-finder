@@ -1,6 +1,6 @@
 // TrueDeal Friday — black-friday-deal-finder-01 entry (Node 22, standard library only).
 // The site is this directory's app/ folder: plain static files a browser opens at
-// app/index.html (ES modules + CSS, no build step), its 44 deals held in app/data.js.
+// app/index.html (ES modules + CSS, no build step), its 43 deals held in app/data.js.
 // Every deal was found and checked by the agent in this session (27 Nov 2026) and carries
 // its store link, sale price, usual price, check time and named source; the DEAL SCORE is
 // computed in app/main.js from the prices and an evidence bonus per deal. Nothing the site
