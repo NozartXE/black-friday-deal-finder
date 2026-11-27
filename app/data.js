@@ -10,6 +10,16 @@
 // old $39.99 usual price); Bluey Car Wash DROPPED (promo ended — now $29.99, the
 // list price, so no deal). 38/43 exact product pages; 5 keep search URLs
 // (dyson-v9, pixel-11, pokemon-multipack, hoka-kawana-3, kate-spade-lucy).
+// B4 FIX (pipeline run 5, 28 Nov 2026, ~05:53 WIB / 27 Nov 22:53 UTC): all 5 remaining
+// search URLs resolved — dyson-v9 SWAPPED for Dyson V12 Detect Slim (Walmart exact
+// /ip/, $399.99/$729.99; no new-product V9 page exists, only a restored $199.99
+// listing); pixel-11 SWAPPED for Pixel 11 Pro 256GB (Amazon exact /dp/B0H82XM1S2,
+// $799/$1,099); pokemon-multipack now links its exact Target /p/ (A-94972363);
+// hoka-kawana-3 SWAPPED for A New Day Allegra Tall Dress Boots (Target exact /p/,
+// $27/$45; no en/us Hoka page exists); kate-spade-lucy SWAPPED for Universal Thread
+// Stephanie Suede Ankle Boots (Target exact /p/, $36/$60; no katespadeoutlet.com
+// product page exists). 43/43 exact product pages; stores now Amazon, Walmart,
+// Best Buy, Target (Hoka and Kate Spade Outlet leave the board).
 // Every price below was re-checked live on Fri 27 Nov 2026 (~07:15 UTC) against a named
 // deals source that names the store; see work/deals-verified.md for the source of each
 // price, the three resolved price conflicts, and the deals that were left out.
@@ -23,18 +33,19 @@
 
 export const CHECKED_AT = "2026-11-27T07:15:00Z";
 export const CHECKED_B3 = "2026-11-27T18:52:00Z";
+export const CHECKED_B4 = "2026-11-27T22:53:00Z";
 
 export const deals = [
   {
-    id: "dyson-v9", title: "Dyson V9 Motorbar Cordless Stick Vacuum", store: "Walmart",
-    category: "Home & TVs", price: 270, was: 600, bonus: 45,
-    url: "https://www.walmart.com/search?q=Dyson+V9+Motorbar+Cordless+Stick+Vacuum",
-    checked: CHECKED_AT, source: "CNN Underscored, Dyson Black Friday roundup, 26 Nov 2026",
+    id: "dyson-v12", title: "Dyson V12 Detect Slim Cordless Vacuum", store: "Walmart",
+    category: "Home & TVs", price: 399.99, was: 729.99, bonus: 35,
+    url: "https://www.walmart.com/ip/Dyson-V12-Detect-Slim-Cordless-Vacuum-Yellow-Nickel-New-Newest-Gen/20092957067?selected=true",
+    checked: CHECKED_B4, source: "Walmart product page (Yellow/Nickel), read 28 Nov 2026; Slickdeals, 18 Nov 2026",
     evidence: [
-      "CNN Underscored (26 Nov) lists $270 at Walmart, Amazon and Best Buy alike — the same price at three stores.",
-      "Yahoo Shopping (22 Nov) calls it the roundup's largest home-goods markdown: $330 off a $600 list price.",
+      "Walmart's own page shows $399.99, was $729.99 — $330 off, 45% off, a Black Friday Deal with 100+ bought since yesterday.",
+      "Slickdeals (18 Nov) lists the same $399.99 at Walmart and at Dyson's own store; deal roundups repeat $399.99 on 27 Nov. Replaces the Dyson V9, for which no new-product Walmart page exists (only a restored $199.99 listing).",
     ],
-    cross: "Same $270 at Amazon and Best Buy (CNN Underscored, 26 Nov).",
+    cross: "Also $399.99 at Dyson's own store (Slickdeals, 18 Nov 2026).",
   },
   {
     id: "shark-detect", title: "Shark Detect Lift-Away Upright Vacuum", store: "Walmart",
@@ -92,13 +103,13 @@ export const deals = [
     cross: null,
   },
   {
-    id: "kate-spade-lucy", title: "Kate Spade Lucy Wristlet", store: "Kate Spade Outlet",
-    category: "Fashion", price: 29, was: 139, bonus: 25,
-    url: "https://www.katespadeoutlet.com/search?q=Lucy+wristlet",
-    checked: CHECKED_AT, source: "Yahoo Shopping Black Friday roundup via QuantoSei, 22 Nov 2026",
+    id: "stephanie-boots", title: "Women's Genuine Suede Stephanie Ankle Boots - Universal Thread", store: "Target",
+    category: "Fashion", price: 36, was: 60, bonus: 15,
+    url: "https://www.target.com/p/women-39-s-morisa-stephanie-ankle-boots-universal-thread-8482-cognac-8-5/-/A-95153239",
+    checked: CHECKED_B4, source: "Target product page (Cognac 8.5), read 28 Nov 2026; Target Black Friday boots category page, 28 Nov 2026",
     evidence: [
-      "Yahoo's roundup lists the Lucy wristlet at $29, down from $139 — 79% off.",
-      "One source only, so the evidence bonus is kept at the multi-source level below record-low.",
+      "Target's product page (Cognac 8.5, A-95153239) shows $36.00 in stock, 4.6 stars from 31 ratings.",
+      "Target's Black Friday boots page lists the Stephanie at $36.00, reg $60.00 — 40% off; genuine suede, zip closure, cushioned insole. Replaces the Kate Spade Lucy wristlet, for which no katespadeoutlet.com product page exists.",
     ],
     cross: null,
   },
@@ -356,15 +367,15 @@ export const deals = [
     cross: null,
   },
   {
-    id: "pixel-11", title: "Google Pixel 11", store: "Amazon",
-    category: "Tech", price: 692, was: 899, bonus: 35,
-    url: "https://www.amazon.com/s?k=Google+Pixel+11",
-    checked: CHECKED_AT, source: "9to5Google Black Friday deals, 26 Nov 2026",
+    id: "pixel-11-pro", title: "Google Pixel 11 Pro 256GB (Unlocked)", store: "Amazon",
+    category: "Tech", price: 799, was: 1099, bonus: 35,
+    url: "https://www.amazon.com/Google-Pixel-11-Pro-Smartphone/dp/B0H82XM1S2?ref_=ast_sto_dp&th=1&tag=theverge02-20",
+    checked: CHECKED_B4, source: "9to5Google Black Friday deals, 27 Nov 2026; WhistleOut, Best Buy Pixel 11 Pro, 27 Nov 2026",
     evidence: [
-      "9to5Google (26 Nov): Pixel 11 from $692 (Reg. $899) at Amazon — undercutting the official $699 Black Friday price.",
-      "DealNews confirms Best Buy offers up to $400 off unlocked Google Pixel phones in the same sale.",
+      "9to5Google (27 Nov): Pixel 11 Pro from $799 (Reg. $1,099) at Amazon and Best Buy — $300 off the new flagship.",
+      "WhistleOut confirms the same $799 unlocked price at Best Buy with no activation or plan strings; TechRadar and DansDeals call $799 a record low. Replaces the Pixel 11, for which no Amazon /dp/ page surfaced after five searches.",
     ],
-    cross: null,
+    cross: "Also $799 at Best Buy (9to5Google, 27 Nov).",
   },
   {
     id: "samsung-55-u8000h", title: "Samsung 55\" 4K Crystal Series U8000H Smart TV", store: "Target",
@@ -391,10 +402,10 @@ export const deals = [
   {
     id: "pokemon-multipack", title: "Pokémon TGT Battle Figure Multipack - 10pk", store: "Target",
     category: "Toys", price: 34.99, was: 63.99, bonus: 25,
-    url: "https://www.target.com/s?searchTerm=Pokemon+TGT+Battle+Figure+Multipack+10pk",
-    checked: CHECKED_B3, source: "Target category pages (JSON-LD), read 28 Nov 2026",
+    url: "https://www.Target.Com/p/pok-233-mon-tgt-battle-figure-multipack-10pk/-/A-94972363",
+    checked: CHECKED_B4, source: "Target category pages (JSON-LD), read 28 Nov 2026; Target product page (A-94972363), read 28 Nov 2026",
     evidence: [
-      "Target's category pages (read 28 Nov) list the 10-pack at $34.99, was $63.99 — a new lower price, 45% off, 4.6 stars from 27 ratings.",
+      "Target's product page (A-94972363) shows the 10-pack at $34.99, was $63.99 — a new lower price, 45% off, 4.6 stars from 27 ratings, in stock.",
       "Honest caveat: the same 10-pack was $20.99 during Target's early-November 40% toy promo and $34.99 on the shelf before that, so $34.99 is a good current price, not the promo low — scored as strong, not a record low. It replaces the 24-pack, whose promo price ended (now $46.49).",
     ],
     cross: null,
@@ -411,13 +422,13 @@ export const deals = [
     cross: null,
   },
   {
-    id: "hoka-kawana-3", title: "Hoka Men's Kawana 3 Training Shoes", store: "Hoka",
-    category: "Fashion", price: 84, was: 140, bonus: 35,
-    url: "https://www.hoka.com/en/us/search?q=Kawana+3",
-    checked: CHECKED_AT, source: "CNN Underscored, Hoka Black Friday roundup, 26 Nov 2026",
+    id: "allegra-boots", title: "Women's Allegra Tall Dress Boots - A New Day", store: "Target",
+    category: "Fashion", price: 27, was: 45, bonus: 15,
+    url: "https://www.target.com/p/women-39-s-allegra-wide-width-tall-dress-boots-a-new-day-8482-cognac-8-5w/-/A-1011080247",
+    checked: CHECKED_B4, source: "Target product page (Cognac 8.5W), read 28 Nov 2026; Target Black Friday boots category page, 28 Nov 2026",
     evidence: [
-      "CNN Underscored (26 Nov): $84 at Hoka — 40% off the Kawana 3 training shoes.",
-      "CNN notes Hoka's sale runs up to 40% off or more on in-season styles; the women's Kawana 3 is a different price ($100.80 with membership) and is not listed here.",
+      "Target's product page (Cognac 8.5W, A-1011080247) shows $27.00 in stock, 4.6 stars from 19 ratings.",
+      "Target's Black Friday boots page lists the Allegra at $27.00, reg $45.00 — 40% off; memory-foam insole, zip closure. The linked wide-width variant is $27.00, as is the regular-width Allegra. Replaces the Hoka Kawana 3, for which no en/us Hoka page exists.",
     ],
     cross: null,
   },
@@ -501,4 +512,4 @@ export const deals = [
 ];
 
 export const CATEGORIES = ["Audio", "Tech", "Home & TVs", "Kitchen", "Toys", "Fashion"];
-export const STORES = ["Amazon", "Walmart", "Best Buy", "Target", "Hoka", "Kate Spade Outlet"];
+export const STORES = ["Amazon", "Walmart", "Best Buy", "Target"];
